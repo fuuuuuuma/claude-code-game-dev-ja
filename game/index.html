@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>SMB World 1-1 Clone</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+    }
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #5c94fc;
+    }
+    #hint {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      color: #888;
+      font: 12px monospace;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="768" height="720"></canvas>
+  <div id="hint">←/→ 移動 ・ Z/↑ ジャンプ ・ X 走る ・ ↓/S 土管に入る ・ R リスタート ・ M ミュート ・ ♪キー操作で音ON</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
