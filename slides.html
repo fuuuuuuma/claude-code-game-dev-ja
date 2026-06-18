@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>【大枠・ダミー】AIエージェント/Kawaru スライド — 〇〇 徹底解説（32枚）</title>
+<title>Claude Codeでゲームを自作する 徹底解説（AIエージェント/Kawaru・32枚）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -137,6 +137,20 @@
   /* 画像/図解プレースホルダ枠 */
   .imgbox{border:2px dashed var(--brand-line);border-radius:14px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;}
   .imgbox .ic{font-size:30px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:12px;margin-top:4px;}
+  /* ゲーム画面モック（CSSのみ・図解用） */
+  .mock{border-radius:14px;border:1.5px solid var(--line);position:relative;overflow:hidden;
+    background:linear-gradient(#5c94fc 0%,#8fb6ff 100%);box-shadow:0 3px 12px rgba(0,0,0,.07);}
+  .mock.under{background:linear-gradient(#101034,#000010);}
+  .mock .ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#c85820;border-top:2px solid #e89048;}
+  .mock .cloud{position:absolute;width:34px;height:13px;background:#fff;border-radius:8px;opacity:.95;}
+  .mock .hill{position:absolute;bottom:26px;width:80px;height:34px;background:#2ca81c;border-radius:40px 40px 0 0;}
+  .mock .blk{position:absolute;width:26px;height:26px;border-radius:4px;background:#e08a00;border:2px solid #9c5a00;}
+  .mock .brick{position:absolute;width:26px;height:26px;border-radius:3px;background:#b5471f;border:2px solid #6f2410;}
+  .mock .pipe{position:absolute;bottom:26px;width:34px;height:48px;background:#00a800;border-radius:5px 5px 0 0;border:2px solid #006000;}
+  .mock .mario{position:absolute;width:18px;height:24px;background:#e23000;border-radius:3px 3px 0 0;box-shadow:0 12px 0 -2px #1830d8;}
+  .mock .gmb{position:absolute;width:20px;height:18px;bottom:26px;background:#9c5010;border-radius:9px 9px 4px 4px;}
+  .mock .flag{position:absolute;bottom:26px;width:3px;height:90px;background:#c8c8c8;}
+  .mock .flag::after{content:'';position:absolute;top:4px;left:3px;border-left:18px solid #1c8a0c;border-top:7px solid transparent;border-bottom:7px solid transparent;}
   /* 注意ボックス */
   .note-box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:14px;padding:20px 24px;max-width:1000px;}
   .note-box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:18px;margin-bottom:8px;}
@@ -158,11 +172,9 @@
   .nav-btn{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);padding:9px 26px;border-radius:10px;cursor:pointer;font-family:var(--head);font-size:14px;font-weight:700;transition:.18s;}
   .nav-btn:hover{border-color:var(--brand);background:var(--brand-soft);}
   .counter{color:var(--ink-mid);font-size:14px;min-width:70px;text-align:center;}
-  .draft-tag{position:fixed;top:10px;left:10px;background:var(--brand-deep);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;z-index:99;letter-spacing:.4px;}
 </style>
 </head>
 <body>
-<div class="draft-tag">大枠プレビュー / ダミー文 / AIエージェント・Kawaru theme / 32枚</div>
 <svg style="display:none">
   <symbol id="kawaru-logo" viewBox="0 0 406 93">
     <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
@@ -180,24 +192,35 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="dots tl"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <p class="eyebrow">AI を使いこなす</p>
-  <h1 style="font-size:58px;"><span class="hl">〇〇</span> 徹底解説<br>はじめての人でも分かる完全ガイド</h1>
+  <h1 style="font-size:54px;">Claude Code（Opus 4.8）で<br><span class="hl">ゲームを自作する</span> 徹底解説</h1>
   <div class="sep"></div>
-  <p class="lead" style="font-weight:700;">〇〇って結局なに？ 何ができて、どう実務に活かすのか——この1本で全部整理する</p>
-  <span class="yen-chip" style="margin-top:20px;">2026年版・ダミー</span>
+  <p class="lead" style="font-weight:700;">コードは一行も書かない。日本語で頼むだけで、ブラウザで遊べるアクションゲームが完成するまで</p>
+  <span class="yen-chip" style="margin-top:20px;">2026年版・特典ゲーム＆プロンプト50選つき</span>
   <span class="kick">AIエージェント/Kawaru</span><span class="sno">1</span>
 </div>
 
-<!-- 02 この資料について -->
+<!-- 02 この動画で作るもの -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">はじめに</p><h2 class="stitle">この資料の読み方</h2>
-  <ul class="checks">
-    <li>専門知識ゼロでも分かるように、日常語と図解で説明します（ダミー）</li>
-    <li>確度マーク: <span class="hl">✅公式確認済み</span> ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-    <li>数字・価格・成果はすべてダミー。本番は出典付きの確定情報に差し替え（景表法に注意）</li>
-    <li>最新の仕様は公式サイトでご確認ください</li>
-  </ul>
-  <span class="kick">この資料について</span><span class="sno">2</span>
+  <p class="eyebrow">はじめに</p><h2 class="stitle">この動画で“作るもの”</h2>
+  <div class="cols c2" style="align-items:center;">
+    <div><ul class="checks">
+      <li>横スクロールのアクションゲーム（マリオ風）</li>
+      <li>ステージは2つ（地上＝1-1 / 地下＝1-2）</li>
+      <li>効果音・BGMも“自作”で（権利フリー）</li>
+      <li>特典GitHubで <span class="hl">そのまま遊べる＆改造できる</span></li>
+    </ul>
+    <p style="font-size:14px;color:var(--ink-mid);margin-top:12px;">✅=確認済み 🔶=一次情報あり ⚠️=未確認、は各ページにその都度つけています。</p></div>
+    <div class="mock" style="height:300px;">
+      <div class="cloud" style="top:34px;left:40px;"></div><div class="cloud" style="top:60px;left:230px;"></div>
+      <div class="hill" style="left:30px;"></div><div class="hill" style="left:250px;"></div>
+      <div class="blk" style="top:90px;left:120px;"></div><div class="brick" style="top:90px;left:150px;"></div><div class="blk" style="top:90px;left:180px;"></div>
+      <div class="pipe" style="left:300px;"></div>
+      <div class="gmb" style="left:210px;"></div>
+      <div class="mario" style="bottom:38px;left:90px;"></div>
+    </div>
+  </div>
+  <span class="kick">作るもの</span><span class="sno">2</span>
 </div>
 
 <!-- 03 目次 -->
@@ -205,14 +228,14 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">CONTENTS</p><h2 class="stitle">この資料の流れ</h2>
   <ul class="toc">
-    <li><span>1</span>〇〇とは／全体像</li>
-    <li><span>2</span>なぜ今〇〇なのか</li>
+    <li><span>1</span>AIだけでゲームを作るとは／全体像</li>
+    <li><span>2</span>使う5つの機能（DeepResearch他）</li>
     <li><span>3</span>何がすごいのか（3本柱）</li>
-    <li><span>4</span>従来・競合との違い</li>
-    <li><span>5</span>料金とできること</li>
-    <li><span>6</span>使い方（初心者基準）</li>
-    <li><span>7</span>ユースケースと活用例</li>
-    <li><span>8</span>FAQ・注意点・まとめ</li>
+    <li><span>4</span>手で作る vs AIと作る</li>
+    <li><span>5</span>必要なもの・できること</li>
+    <li><span>6</span>作り方の手順（初心者基準）</li>
+    <li><span>7</span>実例とプロンプト50選</li>
+    <li><span>8</span>つまずき・FAQ・まとめ</li>
   </ul>
   <span class="kick">目次</span><span class="sno">3</span>
 </div>
@@ -222,9 +245,9 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">まず3行で</p><h2 class="stitle">結論</h2>
   <div class="tldr">
-    <div class="t"><div class="k">POINT 1</div><p>〇〇は△△を自動でやってくれる新ツール（ダミー）</p></div>
-    <div class="t"><div class="k">POINT 2</div><p>設定いらず、話しかけるだけで□□が進む（ダミー）</p></div>
-    <div class="t"><div class="k">POINT 3</div><p>無料で試せて、慣れたら本格活用まで（ダミー）</p></div>
+    <div class="t"><div class="k">POINT 1</div><p>日本語で頼むだけで、リサーチ→実装→自動テスト→修正をAIが自走する ✅</p></div>
+    <div class="t"><div class="k">POINT 2</div><p>カギは5機能：DeepResearch／goal／loop／deepthink／ultracode ✅</p></div>
+    <div class="t"><div class="k">POINT 3</div><p>完成ゲームは特典GitHubで遊べる＆改造できる。プロンプト50選つき ✅</p></div>
   </div>
   <span class="kick">TL;DR</span><span class="sno">4</span>
 </div>
@@ -234,22 +257,29 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <h2 class="stitle">こんな悩み、ありませんか？</h2>
   <ul class="bullets">
-    <li>やることが多すぎて、作業に追われている（ダミー）</li>
-    <li>新しく始めたいけど、何から手をつければいいか分からない</li>
-    <li>ツールが難しそうで、結局使えていない</li>
+    <li>ゲームを作ってみたいけど、コードが書けない</li>
+    <li>開発って難しそうで、何から手をつければいいか分からない</li>
+    <li>独学の本を買っても、最後まで続かない</li>
   </ul>
-  <p class="lead" style="margin-top:18px;">→ その悩み、<span class="hl">〇〇</span>でまるごと変わるかもしれません</p>
+  <p class="lead" style="margin-top:18px;">→ その悩み、<span class="hl">AIに“頼み方”を変える</span>だけで越えられます</p>
   <span class="kick">問題提起</span><span class="sno">5</span>
 </div>
 
 <!-- 06 とは -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>〇〇とは？</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>AIだけでゲームを作るとは？</h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><p style="font-size:20px;line-height:1.8;font-weight:600;">〇〇は、ひとことで言うと <span class="hl">「△△を任せられる相棒」</span>。これまで手作業だった□□を、お願いするだけで進めてくれます。（ダミー本文）</p>
-      <p style="font-size:16px;color:var(--ink-mid);line-height:1.7;margin-top:16px;">料理でいえば「材料を渡してメニューを伝えるだけ」の感覚。専門知識は要りません。（ダミー比喩）</p></div>
-    <div class="imgbox" style="height:300px;"><div class="ic">🖼️</div>〇〇の画面イメージ<small>本番では公式スクショ／図解を配置</small></div>
+    <div><p style="font-size:20px;line-height:1.8;font-weight:600;">Claude Code は、ひとことで言うと <span class="hl">「指示すると自分でコードを書いて動かすAI」</span>。私たちは“監督”として、作りたいものと「どうなったら完成か」を伝えるだけです。✅</p>
+      <p style="font-size:16px;color:var(--ink-mid);line-height:1.7;margin-top:16px;">料理でいえば「材料とメニューを伝えるだけ」。包丁は握りません。実際に今回も、こちらはコードを一行も書いていません。</p></div>
+    <div class="mock" style="height:300px;">
+      <div class="cloud" style="top:30px;left:60px;"></div>
+      <div class="hill" style="left:60px;"></div>
+      <div class="blk" style="top:100px;left:130px;"></div>
+      <div class="pipe" style="left:250px;"></div>
+      <div class="mario" style="bottom:38px;left:100px;"></div>
+      <div class="gmb" style="left:200px;"></div>
+    </div>
   </div>
   <span class="kick">定義</span><span class="sno">6</span>
 </div>
@@ -257,31 +287,33 @@
 <!-- 07 全体像（フロー図） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>〇〇の全体像</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>作る流れの全体像</h2></div>
   <div class="flow">
-    <div class="step"><div class="t">① 伝える</div><div class="d">やりたいことを言葉で（ダミー）</div></div>
+    <div class="step"><div class="t">① 調べる</div><div class="d">お手本の設計を<br>DeepResearch</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">② 〇〇が処理</div><div class="d">△△を自動で実行</div></div>
+    <div class="step"><div class="t">② 計画</div><div class="d">deepthinkで<br>設計と段取り</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物が返ってくる</div></div>
+    <div class="step"><div class="t">③ 作る</div><div class="d">goalで自走<br>＋自動テスト</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">④ 活かす</div><div class="d">仕事・実務に展開</div></div>
+    <div class="step"><div class="t">④ 磨く</div><div class="d">loop / ultracode<br>で仕上げ</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">⑤ 仕上げ</div><div class="d">遊べる＆<br>改造できる形に</div></div>
   </div>
-  <p class="ghost">※ 図はダミー。本番は公式の処理フロー／アーキテクチャに差し替え</p>
+  <p class="ghost">ポイント：いきなり“作って”ではなく「調べて→計画して→作って→直して」の順で頼む ✅</p>
   <span class="kick">全体像</span><span class="sno">7</span>
 </div>
 
-<!-- 08 なぜ今（スタット） -->
+<!-- 08 なぜ今（3つの理由） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>なぜ今 〇〇 なのか</h2></div>
-  <div class="stats">
-    <div class="stat"><div class="n">〇〇<small>万</small></div><div class="u">ユーザー数（ダミー）</div><div class="l">急拡大中 ⚠️未確認</div></div>
-    <div class="stat"><div class="n">〇<small>倍</small></div><div class="u">作業時間の短縮（ダミー）</div><div class="l">体感ベース</div></div>
-    <div class="stat"><div class="n">無料<small>〜</small></div><div class="u">はじめやすさ</div><div class="l">まず試せる</div></div>
+  <div class="head-row"><span class="secno">02</span><h2>なぜ今“AIで作る”なのか</h2></div>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">A</div><h3>頼むだけで動く</h3><p>AIが自分でコードを書き、ブラウザで動かして確認まで進める。✅</p></div>
+    <div class="card center accent"><div class="pin">B</div><h3>自分で直す</h3><p>不具合を見つけて直す“修正ループ”まで自走する。🔶</p></div>
+    <div class="card center"><div class="pin">C</div><h3>権利フリーで公開</h3><p>絵も音も自作にすれば、安心して配布・公開できる。✅</p></div>
   </div>
-  <p class="ghost">※ 数字はすべてダミー。本番は出典付きの確定値のみ断定で記載</p>
-  <span class="kick">市場・トレンド</span><span class="sno">8</span>
+  <p class="ghost">※ ここでは具体的な市場の数値は出しません（出典が取れた数字だけを本編で扱います）</p>
+  <span class="kick">なぜ今</span><span class="sno">8</span>
 </div>
 
 <!-- 09 3本柱 overview -->
@@ -289,9 +321,9 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">注目の3つ</p><h2 class="stitle"><span class="secno">03</span>何がすごいのか</h2>
   <div class="cols c3">
-    <div class="card center"><div class="pin">1</div><h3>柱その一</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
-    <div class="card center accent"><div class="pin">2</div><h3>柱その二</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">🔶 一次情報あり</p></div>
-    <div class="card center"><div class="pin">3</div><h3>柱その三</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
+    <div class="card center"><div class="pin">1</div><h3>日本語で頼むだけ</h3><p>専門用語ゼロ。やりたいことを言葉で伝える。</p><p class="mark">✅ 実体験</p></div>
+    <div class="card center accent"><div class="pin">2</div><h3>動かして直す</h3><p>Playwrightで自動プレイ→不具合を発見→修正。</p><p class="mark">✅ 実体験</p></div>
+    <div class="card center"><div class="pin">3</div><h3>権利フリーで自作</h3><p>絵はプログラム描画、音はWeb Audioで合成。</p><p class="mark">✅ 実体験</p></div>
   </div>
   <span class="kick">3本柱</span><span class="sno">9</span>
 </div>
@@ -299,11 +331,16 @@
 <!-- 10 柱① -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱① <span class="hl">△△が自動</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱① <span class="hl">日本語で頼むだけ</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div class="imgbox" style="height:280px;"><div class="ic">📊</div>柱①の図解<small>仕組み／ビフォーアフター等</small></div>
-    <div><ul class="checks"><li>ダミー: できることA</li><li>ダミー: できることB</li><li>ダミー: できることC</li></ul>
-      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">補足のダミー本文がここに入ります。</p></div>
+    <div class="mock" style="height:280px;">
+      <div class="cloud" style="top:40px;left:200px;"></div>
+      <div class="hill" style="left:40px;"></div>
+      <div class="blk" style="top:90px;left:150px;"></div><div class="blk" style="top:90px;left:180px;"></div>
+      <div class="mario" style="bottom:38px;left:120px;"></div>
+    </div>
+    <div><ul class="checks"><li>「マリオ風のゲームを作って」でOK</li><li>用語は不要、悩みをそのまま言うだけ</li><li>「どうなったら完成か」を添えるのがコツ</li></ul>
+      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">指示が曖昧でも、AIが「どっち？」と確認しながら進めます。✅</p></div>
   </div>
   <span class="kick">柱①</span><span class="sno">10</span>
 </div>
@@ -311,11 +348,16 @@
 <!-- 11 柱② -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱② <span class="hl">□□がかんたん</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱② <span class="hl">自分で動かして直す</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><ul class="checks"><li>ダミー: ポイントA</li><li>ダミー: ポイントB</li><li>ダミー: ポイントC</li></ul>
-      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">補足のダミー本文がここに入ります。</p></div>
-    <div class="imgbox" style="height:280px;"><div class="ic">🖼️</div>柱②の図解<small>画面例／操作イメージ</small></div>
+    <div><ul class="checks"><li>ブラウザを自動操作して“実プレイ”</li><li>画面外落下・速度暴走・すり抜けを検出</li><li>原因を直して、また動かす——を自走</li></ul>
+      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">実際に「接地のチラつき」「速度の暴走」「敵が壁で止まる」を自動で発見→修正できました。✅</p></div>
+    <div class="mock" style="height:280px;">
+      <div class="hill" style="left:120px;"></div>
+      <div class="pipe" style="left:60px;height:64px;"></div>
+      <div class="mario" style="bottom:90px;left:90px;"></div>
+      <div class="gmb" style="left:250px;"></div>
+    </div>
   </div>
   <span class="kick">柱②</span><span class="sno">11</span>
 </div>
@@ -323,23 +365,24 @@
 <!-- 12 柱③ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱③ <span class="hl">×× に広げられる</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱③ <span class="hl">権利フリーで自作・公開</span></h2></div>
   <div class="cols c3">
-    <div class="card center"><div class="pin">A</div><h3>展開先A</h3><p>ダミー説明。</p></div>
-    <div class="card center"><div class="pin">B</div><h3>展開先B</h3><p>ダミー説明。</p></div>
-    <div class="card center"><div class="pin">C</div><h3>展開先C</h3><p>ダミー説明。</p></div>
+    <div class="card center"><div class="pin">絵</div><h3>図形で描画</h3><p>原作画像は不使用。プログラムで描く。</p></div>
+    <div class="card center"><div class="pin">音</div><h3>波形で合成</h3><p>原作音源は不使用。Web Audioで自作。</p></div>
+    <div class="card center"><div class="pin">公開</div><h3>配布できる</h3><p>だから特典として遊べる形で渡せる。</p></div>
   </div>
+  <p class="ghost">⚠️ 個人学習の範囲での利用を想定。原作の厳密複製ではなく“仕組み”の再現です。</p>
   <span class="kick">柱③</span><span class="sno">12</span>
 </div>
 
 <!-- 13 before/after -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>導入前 → 導入後</h2></div>
+  <div class="head-row"><span class="secno">04</span><h2>手で作る → AIと作る</h2></div>
   <div class="ba">
-    <div class="panel before"><span class="tag">Before</span><ul><li>手作業で時間がかかる（ダミー）</li><li>属人化して回らない</li><li>始めるハードルが高い</li></ul></div>
+    <div class="panel before"><span class="tag">これまで</span><ul><li>言語や数学の知識が要る</li><li>環境構築でつまずく</li><li>バグ取りに何時間も</li><li>途中で挫折しがち</li></ul></div>
     <div class="mid">→</div>
-    <div class="panel after"><span class="tag">After</span><ul><li>頼むだけで進む（ダミー）</li><li>仕組み化できる</li><li>無料で今日から</li></ul></div>
+    <div class="panel after"><span class="tag">AIと作る</span><ul><li>日本語で頼むだけ</li><li>段取りもAIが提案</li><li>テスト＆修正まで自走</li><li>“監督”に専念できる</li></ul></div>
   </div>
   <span class="kick">ビフォーアフター</span><span class="sno">13</span>
 </div>
@@ -347,55 +390,56 @@
 <!-- 14 比較表 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>従来との違い</h2></div>
-  <table class="cmp"><thead><tr><th>観点</th><th>〇〇</th><th>従来のやり方</th></tr></thead>
-    <tbody><tr><td>むずかしさ</td><td class="yes">かんたん</td><td class="no">むずかしい</td></tr>
-    <tr><td>かかる時間</td><td class="yes">短い</td><td class="no">長い</td></tr>
-    <tr><td>はじめやすさ</td><td class="yes">無料〜</td><td class="no">初期コスト大</td></tr>
-    <tr><td>実務への展開</td><td class="yes">しやすい</td><td class="no">手間</td></tr></tbody></table>
-  <p class="ghost">※ 内容はダミー</p>
-  <span class="kick">従来との違い</span><span class="sno">14</span>
+  <div class="head-row"><span class="secno">04</span><h2>独学 と AIと作る の違い</h2></div>
+  <table class="cmp"><thead><tr><th>観点</th><th>AIと作る</th><th>独学（従来）</th></tr></thead>
+    <tbody><tr><td>必要な前提知識</td><td class="yes">ほぼ不要</td><td class="no">言語・数学が必要</td></tr>
+    <tr><td>バグ取り</td><td class="yes">AIが自動で検出・修正</td><td class="no">自力で長時間</td></tr>
+    <tr><td>最後まで完成</td><td class="yes">しやすい</td><td class="no">挫折しやすい</td></tr>
+    <tr><td>仕組みの理解</td><td class="yes">読みながら学べる</td><td>時間をかければ深い</td></tr></tbody></table>
+  <p class="ghost">※ あくまで“作り切るまで”の体験比較（✅ 本制作の実感ベース）</p>
+  <span class="kick">違い</span><span class="sno">14</span>
 </div>
 
-<!-- 15 競合マトリクス -->
+<!-- 15 5機能の使い分け -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>競合との比較</h2></div>
-  <table class="cmp"><thead><tr><th>機能</th><th>〇〇</th><th>競合A</th><th>競合B</th><th>競合C</th></tr></thead>
-    <tbody><tr><td>日本語対応</td><td class="yes">◎</td><td>○</td><td class="no">△</td><td>○</td></tr>
-    <tr><td>料金（ダミー）</td><td class="yes">無料〜</td><td>$XX</td><td>$XX</td><td class="no">$XX</td></tr>
-    <tr><td>学習コスト</td><td class="yes">低</td><td>中</td><td class="no">高</td><td>中</td></tr>
-    <tr><td>自動化</td><td class="yes">◎</td><td class="no">×</td><td>○</td><td>○</td></tr></tbody></table>
-  <p class="ghost">※ マトリクスはダミー。本番は出典付きで</p>
-  <span class="kick">競合マトリクス</span><span class="sno">15</span>
+  <div class="head-row"><span class="secno">04</span><h2>使う5つの機能と役割</h2></div>
+  <table class="cmp"><thead><tr><th>機能</th><th>ひとことで</th><th>こう頼む</th></tr></thead>
+    <tbody><tr><td>DeepResearch</td><td class="yes">手分けで調べて裏取り</td><td>「お手本の設計を調べて」</td></tr>
+    <tr><td>deepthink</td><td class="yes">深く考えてから動く</td><td>「いきなり書かず設計から」</td></tr>
+    <tr><td>goal</td><td class="yes">ゴールまで自走</td><td>「動くまで自分で進めて」</td></tr>
+    <tr><td>loop</td><td class="yes">繰り返し磨く</td><td>「気になる所を直し続けて」</td></tr>
+    <tr><td>ultracode</td><td class="yes">徹底的に丁寧に</td><td>「妥協せず仕上げて」</td></tr></tbody></table>
+  <p class="ghost">⚠️ 呼び方・使えるかは Claude Code のバージョン/設定（導入スキル）に依存します。</p>
+  <span class="kick">5機能</span><span class="sno">15</span>
 </div>
 
-<!-- 16 料金 -->
+<!-- 16 必要なもの・始め方 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">05</span><h2>料金・プラン</h2></div>
-  <div class="price">
-    <div class="p"><div class="name">無料</div><div class="amt">¥0</div><ul><li>基本機能（ダミー）</li><li>お試しに最適</li></ul></div>
-    <div class="p best"><div class="name">スタンダード</div><div class="amt">¥XX<small>/月</small></div><ul><li>制限解除（ダミー）</li><li>本格利用向け</li><li>サポート</li></ul></div>
-    <div class="p"><div class="name">プロ</div><div class="amt">¥XX<small>/月</small></div><ul><li>全機能（ダミー）</li><li>チーム利用</li></ul></div>
+  <div class="head-row"><span class="secno">05</span><h2>必要なもの・始め方</h2></div>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">1</div><h3>Claude Code</h3><p>AIにコードを書かせる環境（本作は Opus 4.8）。</p></div>
+    <div class="card center"><div class="pin">2</div><h3>ブラウザ</h3><p>完成したゲームをその場で確認。</p></div>
+    <div class="card center"><div class="pin">3</div><h3>かんたんサーバ</h3><p>1行で起動（python の http.server）。</p></div>
   </div>
-  <p class="ghost">※ 価格はすべてダミー。本番は公式の確定価格に差し替え</p>
-  <span class="kick">料金</span><span class="sno">16</span>
+  <p class="ghost">専門知識は不要。やることは「日本語で、作りたいもの＋完成条件を伝える」だけ ✅</p>
+  <span class="kick">始め方</span><span class="sno">16</span>
 </div>
 
 <!-- 17 できること -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">05</span><h2>できること一覧</h2></div>
+  <div class="head-row"><span class="secno">05</span><h2>完成ゲームの中身</h2></div>
   <div class="feat">
-    <div class="f"><div class="ic">①</div><b>機能A</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">②</div><b>機能B</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">③</div><b>機能C</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">④</div><b>機能D</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑤</div><b>機能E</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑥</div><b>機能F</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑦</div><b>機能G</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑧</div><b>機能H</b><span>ダミー</span></div>
+    <div class="f"><div class="ic">←→</div><b>移動</b><span>なめらかな操作</span></div>
+    <div class="f"><div class="ic">↑</div><b>ジャンプ</b><span>押すほど高く</span></div>
+    <div class="f"><div class="ic">▲</div><b>敵を踏む</b><span>踏みつけ判定</span></div>
+    <div class="f"><div class="ic">▣</div><b>ブロック</b><span>叩く・壊す</span></div>
+    <div class="f"><div class="ic">◉</div><b>コイン</b><span>取得＋演出</span></div>
+    <div class="f"><div class="ic">⊓</div><b>土管</b><span>入って移動</span></div>
+    <div class="f"><div class="ic">♪</div><b>音</b><span>BGM・効果音</span></div>
+    <div class="f"><div class="ic">2</div><b>2ステージ</b><span>地上・地下</span></div>
   </div>
   <span class="kick">できること</span><span class="sno">17</span>
 </div>
@@ -403,12 +447,12 @@
 <!-- 18 使い方フロー -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">むずかしくない</p><h2 class="stitle"><span class="secno">06</span>使い方の全体フロー</h2>
+  <p class="eyebrow">むずかしくない</p><h2 class="stitle"><span class="secno">06</span>作り方の全体フロー</h2>
   <div class="flow">
-    <div class="step"><div class="t">① 登録</div><div class="d">無料で始める（ダミー）</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">② 話しかける</div><div class="d">やりたいことを伝える</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物をチェック</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">④ 仕組み化</div><div class="d">繰り返しを任せる</div></div>
+    <div class="step"><div class="t">① 調べさせる</div><div class="d">お手本の設計（DeepResearch）</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">② 計画させる</div><div class="d">設計・段取り（deepthink）</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">③ 作らせる</div><div class="d">自走＋自動テスト（goal）</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">④ 磨かせる</div><div class="d">反復で仕上げ（loop）</div></div>
   </div>
   <span class="kick">使い方フロー</span><span class="sno">18</span>
 </div>
@@ -418,19 +462,21 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">06</span><h2>こんな悩み → こう頼むだけ</h2></div>
   <ul class="map">
-    <li><span class="q">「資料を作るのが大変」</span><span class="ar">→</span><span class="a">「〇〇に △△ をお願い」（ダミー）</span></li>
-    <li><span class="q">「毎回の作業が面倒」</span><span class="ar">→</span><span class="a">「□□ を覚えさせて任せる」</span></li>
-    <li><span class="q">「何から始めれば？」</span><span class="ar">→</span><span class="a">まず「××」と話しかける</span></li>
+    <li><span class="q">「何から作ればいい？」</span><span class="ar">→</span><span class="a">「本物がどう設計されてるか調べて」</span></li>
+    <li><span class="q">「いきなり作ると失敗しそう」</span><span class="ar">→</span><span class="a">「deepthinkで設計と順番を先に」</span></li>
+    <li><span class="q">「動くか不安」</span><span class="ar">→</span><span class="a">「実際に動かして確認まで（goal）」</span></li>
+    <li><span class="q">「もっと良くしたい」</span><span class="ar">→</span><span class="a">「気になる所を直し続けて（loop）」</span></li>
   </ul>
-  <span class="badge" style="margin-top:16px;">あなたは“監督”。やることを伝えるだけ</span>
+  <span class="badge" style="margin-top:14px;">あなたは“監督”。やることと“完成条件”を伝えるだけ</span>
   <span class="kick">悩み→依頼</span><span class="sno">19</span>
 </div>
 
 <!-- 20 プロンプト -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">06</span><h2>すぐ試せるプロンプト</h2></div>
-  <div class="prompt"><span class="cm"># そのままコピペで試せる例（ダミー）</span><br><span class="c">&gt;</span> 〇〇について、初心者向けに △△ を作って。□□ は××で。<br><br><span class="cm"># もう一歩</span><br><span class="c">&gt;</span> さっきの成果物を、◯◯向けに整えて保存して</div>
+  <div class="head-row"><span class="secno">06</span><h2>いちばん効くプロンプト</h2></div>
+  <div class="prompt"><span class="cm"># 自走＋自動テストをまとめて頼む“最強の一文”</span><br><span class="c">&gt;</span> /goal ［作りたいゲーム］を作ってください。Playwrightで実際に動かして、<br>&nbsp;&nbsp;エラーやバグが起こらない状態をゴールにしてください。<br><br><span class="cm"># 口だけの“完成”を防ぐ一言</span><br><span class="c">&gt;</span> “動きました”ではなく、自動で動かした証拠を見せてください</div>
+  <p class="ghost">コツ：「何を」だけでなく「どうなったら完成か」を毎回そえる ✅</p>
   <span class="kick">プロンプト例</span><span class="sno">20</span>
 </div>
 
@@ -439,10 +485,10 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">06</span><h2>実践ステップ</h2></div>
   <ul class="steps">
-    <li><span class="n">1</span>無料登録して、まず触ってみる（ダミー）</li>
-    <li><span class="n">2</span>小さなタスクを1つ頼んでみる</li>
-    <li><span class="n">3</span>うまくいったやり方を「型」として保存</li>
-    <li><span class="n">4</span>型を増やして、作業をまるごと任せる</li>
+    <li><span class="n">1</span>「本物の設計を調べて」と頼む（DeepResearch）</li>
+    <li><span class="n">2</span>「いきなり書かず、設計と順番を」（deepthink）</li>
+    <li><span class="n">3</span>「動かして確認まで自分で」（goal＋Playwright）</li>
+    <li><span class="n">4</span>「①操作感 ②見た目 ③音 の順で磨いて」（loop）</li>
   </ul>
   <span class="kick">実践ステップ</span><span class="sno">21</span>
 </div>
@@ -450,63 +496,78 @@
 <!-- 22 ユースケース① -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース① <span class="hl">実務</span></h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>実例① <span class="hl">1ステージ目を作る</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div class="imgbox" style="height:270px;"><div class="ic">💼</div>事例①の図解<small>before/after・成果イメージ</small></div>
-    <div><p style="font-size:18px;line-height:1.8;">ダミー: こんな人が、こう使って、こう変わった、というストーリーがここに入ります。</p>
-      <p style="font-size:14px;color:var(--ink-mid);margin-top:10px;">⚠️ 具体的な数値は景表法に注意し、出典が取れない数字は書かない</p></div>
+    <div class="mock" style="height:270px;">
+      <div class="hill" style="left:30px;"></div><div class="hill" style="left:260px;"></div>
+      <div class="blk" style="top:90px;left:120px;"></div>
+      <div class="pipe" style="left:300px;"></div>
+      <div class="mario" style="bottom:38px;left:90px;"></div>
+      <div class="gmb" style="left:200px;"></div>
+      <div class="flag" style="right:30px;"></div>
+    </div>
+    <div><p style="font-size:18px;line-height:1.8;">「マリオ風を作って。動かしてエラーが無い状態をゴールに」。移動・ジャンプ・敵踏み・ブロック・旗ゴールが一通り動く形に。✅</p>
+      <p style="font-size:14px;color:var(--ink-mid);margin-top:10px;">自動テストが“接地のチラつき”と“速度の暴走”を発見→その場で修正。</p></div>
   </div>
-  <span class="kick">ユースケース①</span><span class="sno">22</span>
+  <span class="kick">実例①</span><span class="sno">22</span>
 </div>
 
 <!-- 23 ユースケース② -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース② <span class="hl">業務改善</span></h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>実例② <span class="hl">2ステージ目（地下）</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><p style="font-size:18px;line-height:1.8;">ダミー: 少人数チームが、定型業務を任せて、空いた時間を本業に回した例。</p></div>
-    <div class="imgbox" style="height:270px;"><div class="ic">⚙️</div>事例②の図解<small>業務フローの変化</small></div>
+    <div><p style="font-size:18px;line-height:1.8;">「1ステージ目を本物の長さに。地下ステージも作って。土管に入る仕組み・コイン演出・残機も」。ステージが2つに増え、土管で移動できるように。✅</p>
+      <p style="font-size:14px;color:var(--ink-mid);margin-top:10px;">ここでも自動テストが“地下に入ると即ゴール扱い”のバグを発見→修正。</p></div>
+    <div class="mock under" style="height:270px;">
+      <div class="brick" style="top:30px;left:60px;"></div><div class="brick" style="top:30px;left:120px;"></div><div class="brick" style="top:30px;left:240px;"></div>
+      <div class="blk" style="top:120px;left:150px;"></div>
+      <div class="pipe" style="left:300px;"></div>
+      <div class="mario" style="bottom:38px;left:90px;"></div>
+      <div class="gmb" style="left:200px;"></div>
+    </div>
   </div>
-  <span class="kick">ユースケース②</span><span class="sno">23</span>
+  <span class="kick">実例②</span><span class="sno">23</span>
 </div>
 
 <!-- 24 ユースケース③ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース③ <span class="hl">発信・コンテンツ</span></h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>実例③ <span class="hl">特典で遊ぶ・改造する</span></h2></div>
   <div class="cols c3">
-    <div class="card center"><div class="pin">✎</div><h3>下書き</h3><p>ダミー</p></div>
-    <div class="card center"><div class="pin">▷</div><h3>編集</h3><p>ダミー</p></div>
-    <div class="card center"><div class="pin">↑</div><h3>発信</h3><p>ダミー</p></div>
+    <div class="card center"><div class="pin">▶</div><h3>遊ぶ</h3><p>ブラウザで起動して操作。</p></div>
+    <div class="card center"><div class="pin">⚙</div><h3>むずかしさ</h3><p>数字を変えるだけ（constants）。</p></div>
+    <div class="card center"><div class="pin">🎨</div><h3>見た目</h3><p>色コードを差し替える（render）。</p></div>
   </div>
-  <span class="kick">ユースケース③</span><span class="sno">24</span>
+  <p class="ghost">各ファイルの先頭に日本語コメントで役割を記載。初心者でも“どこを触るか”が分かる ✅</p>
+  <span class="kick">実例③</span><span class="sno">24</span>
 </div>
 
 <!-- 25 活用サイクル -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>活用までの流れ</h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>作って終わりじゃない</h2></div>
   <div class="cycle">
-    <div class="node"><b>① 作る</b><span>〇〇で成果物（ダミー）</span></div><span class="ar">→</span>
-    <div class="node"><b>② 届ける</b><span>発信・提供</span></div><span class="ar">→</span>
-    <div class="node"><b>③ 展開</b><span>応用・実践へ</span></div><span class="ar">↻</span>
-    <div class="node"><b>④ 再投資</b><span>仕組みを強化</span></div>
+    <div class="node"><b>① 作る</b><span>AIに頼んで完成</span></div><span class="ar">→</span>
+    <div class="node"><b>② 遊ぶ</b><span>実際に動かす</span></div><span class="ar">→</span>
+    <div class="node"><b>③ 改造</b><span>数字・色を変える</span></div><span class="ar">↻</span>
+    <div class="node"><b>④ 学ぶ</b><span>仕組みが分かる</span></div>
   </div>
-  <p class="ghost">※ 流れはダミー。数値は出典付きで明示（誇張しない）</p>
+  <p class="ghost">“いじって遊ぶ”ところまでが、いちばんの学びになります。</p>
   <span class="kick">活用の流れ</span><span class="sno">25</span>
 </div>
 
-<!-- 26 数字で見る -->
+<!-- 26 効くプロンプトの黄金ルール -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>数字で見る（参考）</h2></div>
-  <div class="stats">
-    <div class="stat"><div class="n">〇<small>分</small></div><div class="u">1タスクの目安（ダミー）</div><div class="l">⚠️未確認</div></div>
-    <div class="stat"><div class="n">〇<small>件</small></div><div class="u">1日にこなせる量</div><div class="l">体感</div></div>
-    <div class="stat"><div class="n">〇<small>種</small></div><div class="u">作れる成果物の幅</div><div class="l">用途次第</div></div>
+  <div class="head-row"><span class="secno">07</span><h2>効くプロンプトの黄金ルール</h2></div>
+  <div class="cols c3">
+    <div class="card center accent"><div class="pin">1</div><h3>完成条件を添える</h3><p>「どうなったら完成か」を一文でそえる。</p></div>
+    <div class="card center"><div class="pin">2</div><h3>確認まで頼む</h3><p>「実際に動かして証拠を見せて」。</p></div>
+    <div class="card center"><div class="pin">3</div><h3>順番に頼む</h3><p>調べる→計画→作る→直す、の順。</p></div>
   </div>
-  <p class="ghost">※ すべてダミー／参考値。確証のない数値は本番で削除か未確認送り</p>
-  <span class="kick">数字で見る</span><span class="sno">26</span>
+  <p class="ghost">全50個の頼み方は特典GitHubの prompts.json と README に収録 ✅</p>
+  <span class="kick">プロンプトの型</span><span class="sno">26</span>
 </div>
 
 <!-- 27 もう一歩 -->
@@ -514,11 +575,11 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">07</span><h2>もう一歩進んだ使い方</h2></div>
   <ul class="checks">
-    <li>複数のタスクを「型」にして連結する（ダミー・発展）</li>
-    <li>他ツールと組み合わせて自動化を広げる</li>
-    <li>チームで共有して仕組みにする</li>
+    <li>自動プレイ（Playwright）で「ゴールまで到達できるか」をテストとして固定化</li>
+    <li>物理の数値（速度・ジャンプ・重力）を1か所にまとめ、後から微調整</li>
+    <li>音は「メロディ／ハーモニー／ベース／打楽器」を重ねて厚みを出す</li>
   </ul>
-  <p class="lead" style="margin-top:14px;">※ 重い開発寄りの話は本筋を軽く保つため最小限に</p>
+  <p class="lead" style="margin-top:14px;">※ 開発寄りの話は最小限に。まずは“頼んで動かす”が本筋です。</p>
   <span class="kick">もう一歩</span><span class="sno">27</span>
 </div>
 
@@ -527,34 +588,34 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">08</span><h2>よくある質問</h2></div>
   <div class="faq">
-    <div class="qa"><div class="q">初心者でも使えますか？</div><div class="a">はい、専門知識は不要です（ダミー）</div></div>
-    <div class="qa"><div class="q">無料でどこまでできますか？</div><div class="a">基本機能は無料で試せます（ダミー・本番は確定情報）</div></div>
-    <div class="qa"><div class="q">本当に効果がありますか？</div><div class="a">使い方しだい。断定はできません（誇張・保証は禁止）</div></div>
+    <div class="qa"><div class="q">プログラミング未経験でも作れますか？</div><div class="a">はい。日本語で頼むだけで進みます（本作もコードは書いていません）。✅</div></div>
+    <div class="qa"><div class="q">公開・配布しても大丈夫？</div><div class="a">絵も音も自作なら問題ありません。原作の画像・音源は使っていません。✅</div></div>
+    <div class="qa"><div class="q">AIが“動いた”と言うのに動きません</div><div class="a">「自動で動かした証拠を見せて」「実機で確認まで」と頼むと防げます。🔶</div></div>
   </div>
   <span class="kick">FAQ</span><span class="sno">28</span>
 </div>
 
-<!-- 29 注意・確度 -->
+<!-- 29 つまずきポイント -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">08</span><h2>読むときの注意</h2></div>
-  <div class="note-box"><h3>⚠️ この資料の確度</h3>
-    <ul><li>✅公式確認済み ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-    <li>数値・価格・成果はダミー。本番は出典が取れたものだけ断定で記載</li>
-    <li>「必ず〇〇できる」等の断定保証はしない（誇張禁止）</li>
-    <li>仕様は変わるため、最終確認は公式サイトで</li></ul></div>
-  <span class="kick">注意・確度</span><span class="sno">29</span>
+  <div class="head-row"><span class="secno">08</span><h2>つまずきポイントと対処</h2></div>
+  <div class="note-box"><h3>よくある“動かない”の正体</h3>
+    <ul><li>⚠️ 音が鳴らない → 最初に一度クリック/キー入力（ブラウザの自動再生制限）</li>
+    <li>⚠️ ファイルを直接開くと動かない → かんたんサーバ経由で開く（python の http.server）</li>
+    <li>🔶 “動いた”が嘘 → 「自動で確認まで」「証拠を見せて」と頼む</li>
+    <li>🔶 調べ物が途中で止まる → 取れた事実だけ採用し、残りは後で調べ直す</li></ul></div>
+  <span class="kick">つまずき対処</span><span class="sno">29</span>
 </div>
 
 <!-- 30 ロードマップ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">08</span><h2>これからの流れ</h2></div>
+  <div class="head-row"><span class="secno">08</span><h2>はじめてみる流れ</h2></div>
   <div class="timeline">
-    <div class="row"><span class="tbadge">今</span><div><b>まず触る</b><p>無料で試して感覚をつかむ（ダミー）</p></div></div>
-    <div class="row"><span class="tbadge">1週間</span><div><b>型を作る</b><p>うまくいったやり方を保存</p></div></div>
-    <div class="row"><span class="tbadge">1か月</span><div><b>仕組み化</b><p>繰り返しを任せて時間を作る</p></div></div>
-    <div class="row"><span class="tbadge">その先</span><div><b>実務へ展開</b><p>応用・発信へ（ダミー）</p></div></div>
+    <div class="row"><span class="tbadge">今すぐ</span><div><b>特典で遊ぶ</b><p>完成ゲームをブラウザで動かしてみる</p></div></div>
+    <div class="row"><span class="tbadge">今日</span><div><b>1か所いじる</b><p>むずかしさ・色の数字を変えてみる</p></div></div>
+    <div class="row"><span class="tbadge">今週</span><div><b>自分で頼む</b><p>「［作りたいゲーム］を作って。動かして確認まで」</p></div></div>
+    <div class="row"><span class="tbadge">その先</span><div><b>作品を増やす</b><p>調べる→計画→作る→直す、を回す</p></div></div>
   </div>
   <span class="kick">ロードマップ</span><span class="sno">30</span>
 </div>
@@ -562,11 +623,11 @@
 <!-- 31 まとめ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">まとめ</p><h2 class="stitle">〇〇は<span class="hl">「とりあえず触る」</span>が正解</h2>
-  <ul class="checks" style="max-width:760px;">
-    <li>むずかしくない。話しかけるだけで△△が進む</li>
-    <li>無料で今日から試せる</li>
-    <li>慣れたら本格活用まで広げられる（ダミー）</li>
+  <p class="eyebrow">まとめ</p><h2 class="stitle">コードは書かない。<span class="hl">“頼み方”を覚える</span></h2>
+  <ul class="checks" style="max-width:820px;">
+    <li>調べる→計画→作る→直す、の順で頼むと完成度が上がる</li>
+    <li>「どうなったら完成か」＋「動かして確認まで」を毎回そえる</li>
+    <li>絵も音も自作にすれば、遊べる＆配れる作品になる</li>
   </ul>
   <span class="kick">まとめ</span><span class="sno">31</span>
 </div>
@@ -574,11 +635,11 @@
 <!-- 32 CTA + 出典 -->
 <div class="slide"><span class="coin" style="top:auto;left:auto;bottom:-42px;right:-36px;"></span>
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <h2 class="stitle">もっと学ぶ</h2>
-  <p class="lead">全文（出典つき）と配布用の1枚資料は概要欄から（ダミー）</p>
+  <h2 class="stitle">もっと学ぶ・遊ぶ</h2>
+  <p class="lead">特典：完成ゲーム＋効くプロンプト50選は概要欄のGitHubから。そのまま遊べて、改造もできます。</p>
   <span class="pill">チャンネル登録でもっと学ぶ</span>
-  <p class="ghost" style="margin-top:18px;">出典（ダミー）：公式 example.com ／ X x.com/... ／ 本資料は非公式まとめ</p>
-  <span class="kick">CTA・出典</span><span class="sno">32</span>
+  <p class="ghost" style="margin-top:18px;">⚠️ 本資料は非公式まとめ。機能の呼び方・利用可否は Claude Code のバージョン/設定に依存します。</p>
+  <span class="kick">CTA・特典</span><span class="sno">32</span>
 </div>
 
 <div class="nav">

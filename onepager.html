@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>【大枠・ダミー】1枚資料（縦スクロール・図解リッチ）— AIエージェント/Kawaru theme</title>
+<title>Claude Codeでゲームを自作する 1枚資料（AIエージェント/Kawaru theme）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -58,6 +58,18 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
   .imgbox{border:2px dashed var(--brand-line);border-radius:12px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;min-height:170px;}
   .imgbox .ic{font-size:28px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:11.5px;margin-top:4px;}
+  /* ゲーム画面モック（CSSのみ・図解用） */
+  .mock{border-radius:12px;border:1.5px solid var(--line);position:relative;overflow:hidden;min-height:180px;
+    background:linear-gradient(#5c94fc 0%,#8fb6ff 100%);box-shadow:0 3px 12px rgba(0,0,0,.07);}
+  .mock.under{background:linear-gradient(#101034,#000010);}
+  .mock .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:#c85820;border-top:2px solid #e89048;}
+  .mock .cloud{position:absolute;width:30px;height:11px;background:#fff;border-radius:7px;opacity:.95;}
+  .mock .hill{position:absolute;bottom:22px;width:70px;height:30px;background:#2ca81c;border-radius:36px 36px 0 0;}
+  .mock .blk{position:absolute;width:22px;height:22px;border-radius:4px;background:#e08a00;border:2px solid #9c5a00;}
+  .mock .brick{position:absolute;width:22px;height:22px;border-radius:3px;background:#b5471f;border:2px solid #6f2410;}
+  .mock .pipe{position:absolute;bottom:22px;width:30px;height:42px;background:#00a800;border-radius:5px 5px 0 0;border:2px solid #006000;}
+  .mock .mario{position:absolute;width:16px;height:22px;background:#e23000;border-radius:3px 3px 0 0;box-shadow:0 11px 0 -2px #1830d8;}
+  .mock .gmb{position:absolute;width:18px;height:16px;bottom:22px;background:#9c5010;border-radius:8px 8px 4px 4px;}
   /* flow */
   .flow{display:flex;align-items:stretch;gap:0;}
   .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
@@ -157,187 +169,186 @@
 </svg>
 
 <div class="doc">
-  <div class="draft-tag">大枠プレビュー / ダミー文 / 1枚資料（縦スクロール・図解リッチ）/ AIエージェント・Kawaru theme</div>
-
   <div class="hero">
     <span class="coin"></span>
     <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
     <div class="eyebrow">ONE-PAGE GUIDE</div>
-    <h1><span class="hl">〇〇</span> 徹底解説<br>1ページでわかる完全ガイド</h1>
-    <p class="sub">〇〇って結局なに？ 何ができて、どう実務に活かすのか——この1ページに全体像・比較・使い方・活用例まで詰め込みました。（ダミー）</p>
-    <div class="meta"><span class="k">2026年版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span><span>出典つき（予定）</span></div>
+    <h1>Claude Code（Opus 4.8）で<br><span class="hl">ゲームを自作する</span> 完全ガイド</h1>
+    <p class="sub">コードは一行も書かない。日本語で頼むだけで、ブラウザで遊べるアクションゲームが完成するまで——全体像・手順・プロンプト・特典まで1ページに。</p>
+    <div class="meta"><span class="k">2026年版</span><span>初心者向け</span><span>所要10分</span><span>特典ゲーム＆プロンプト50選</span><span>コード0行</span></div>
   </div>
 
   <div class="tocbar">
-    <a href="#s1">① とは／全体像</a><a href="#s2">② なぜ今</a><a href="#s3">③ 3本柱</a><a href="#s4">④ 比較</a>
-    <a href="#s5">⑤ 料金・機能</a><a href="#s6">⑥ 使い方</a><a href="#s7">⑦ 事例・活用例</a><a href="#s8">⑧ FAQ・注意</a>
+    <a href="#s1">① 全体像</a><a href="#s2">② なぜ今</a><a href="#s3">③ 3本柱</a><a href="#s4">④ 5機能・比較</a>
+    <a href="#s5">⑤ 中身・始め方</a><a href="#s6">⑥ 手順・プロンプト</a><a href="#s7">⑦ 実例・特典</a><a href="#s8">⑧ FAQ・つまずき</a>
   </div>
 
   <!-- TL;DR -->
   <section>
     <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
     <div class="tldr">
-      <div class="t"><div class="k">POINT 1</div><p>〇〇は △△ を自動でやってくれる新ツール（ダミー）</p></div>
-      <div class="t"><div class="k">POINT 2</div><p>設定いらず、話しかけるだけで □□ が進む（ダミー）</p></div>
-      <div class="t"><div class="k">POINT 3</div><p>無料で試せて、慣れたら本格活用まで（ダミー）</p></div>
+      <div class="t"><div class="k">POINT 1</div><p>日本語で頼むだけで、リサーチ→実装→自動テスト→修正をAIが自走 ✅</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>カギは5機能：DeepResearch／goal／loop／deepthink／ultracode ✅</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>完成ゲームは特典GitHubで遊べる＆改造できる。プロンプト50選つき ✅</p></div>
     </div>
     <div class="secsub">こんな悩み、ありませんか？</div>
-    <ul class="bullets"><li>やることが多すぎて作業に追われている（ダミー）</li><li>新しく始めたいが何からか分からない</li><li>ツールが難しそうで使えていない</li></ul>
+    <ul class="bullets"><li>ゲームを作りたいけど、コードが書けない</li><li>開発は難しそうで、何から手をつければいいか分からない</li><li>独学の本を買っても、最後まで続かない</li></ul>
   </section>
 
   <!-- 1 とは + 全体像 -->
   <section id="s1">
-    <div class="sec-h"><div class="no">1</div><h2>〇〇とは？／全体像</h2></div>
+    <div class="sec-h"><div class="no">1</div><h2>AIだけで作るとは？／全体像</h2></div>
     <div class="row2">
-      <div><p class="body">〇〇は、ひとことで言うと <span class="hl">「△△を任せられる相棒」</span>。これまで手作業だった □□ を、お願いするだけで進めてくれます。料理でいえば「材料を渡してメニューを伝えるだけ」の感覚です。（ダミー本文）</p></div>
-      <div class="imgbox"><div class="ic">🖼️</div>〇〇の画面イメージ<small>本番は公式スクショ／図解を配置</small></div>
+      <div><p class="body">Claude Code は、ひとことで言うと <span class="hl">「指示すると自分でコードを書いて動かすAI」</span>。私たちは“監督”として、作りたいものと「どうなったら完成か」を伝えるだけです。料理でいえば「材料とメニューを伝えるだけ」、包丁は握りません。✅</p></div>
+      <div class="mock"><div class="cloud" style="top:18px;left:40px;"></div><div class="hill" style="left:30px;"></div><div class="blk" style="top:60px;left:120px;"></div><div class="pipe" style="left:230px;"></div><div class="gmb" style="left:175px;"></div><div class="mario" style="bottom:30px;left:90px;"></div><div class="ground"></div></div>
     </div>
-    <div class="secsub">処理の流れ</div>
+    <div class="secsub">作る流れの全体像</div>
     <div class="flow">
-      <div class="step"><div class="t">① 伝える</div><div class="d">言葉でお願い</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② 処理</div><div class="d">△△を自動実行</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物が返る</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 活かす</div><div class="d">仕事・実務へ</div></div>
+      <div class="step"><div class="t">① 調べる</div><div class="d">お手本の設計</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② 計画</div><div class="d">設計と段取り</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ 作る</div><div class="d">自走＋自動テスト</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 磨く</div><div class="d">反復で仕上げ</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">⑤ 仕上げ</div><div class="d">遊べる形に</div></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 図はダミー。本番は公式の処理フロー／アーキテクチャに差し替え</p>
+    <p class="note" style="margin-top:10px;">ポイント：いきなり“作って”ではなく「調べて→計画して→作って→直して」の順で頼む ✅</p>
   </section>
 
   <!-- 2 なぜ今 -->
   <section id="s2">
-    <div class="sec-h"><div class="no">2</div><h2>なぜ今 〇〇 なのか</h2></div>
-    <div class="stats">
-      <div class="stat"><div class="n">〇〇<small>万</small></div><div class="u">ユーザー数（ダミー）</div><div class="l">急拡大 ⚠️未確認</div></div>
-      <div class="stat"><div class="n">〇<small>倍</small></div><div class="u">作業時間の短縮</div><div class="l">体感ベース</div></div>
-      <div class="stat"><div class="n">無料<small>〜</small></div><div class="u">はじめやすさ</div><div class="l">まず試せる</div></div>
+    <div class="sec-h"><div class="no">2</div><h2>なぜ今“AIで作る”なのか</h2></div>
+    <div class="cards">
+      <div class="c"><div class="pin">A</div><h3>頼むだけで動く</h3><p>AIが自分でコードを書き、ブラウザで動かして確認まで進める。✅</p></div>
+      <div class="c accent"><div class="pin">B</div><h3>自分で直す</h3><p>不具合を見つけて直す“修正ループ”まで自走する。🔶</p></div>
+      <div class="c"><div class="pin">C</div><h3>権利フリーで公開</h3><p>絵も音も自作にすれば、安心して配布・公開できる。✅</p></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 数字はすべてダミー。本番は出典付きの確定値のみ断定で記載</p>
+    <p class="note" style="margin-top:10px;">※ ここでは市場の数値は出しません（出典が取れた数字だけを扱います）。</p>
   </section>
 
   <!-- 3 3本柱 -->
   <section id="s3">
     <div class="sec-h"><div class="no">3</div><h2>何がすごいのか（3本柱）</h2></div>
     <div class="cards">
-      <div class="c"><div class="pin">1</div><h3>△△が自動</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
-      <div class="c accent"><div class="pin">2</div><h3>□□がかんたん</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">🔶 一次情報あり</p></div>
-      <div class="c"><div class="pin">3</div><h3>×× に広がる</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
+      <div class="c"><div class="pin">1</div><h3>日本語で頼むだけ</h3><p>専門用語ゼロ。やりたいことを言葉で伝える。</p><p class="mark">✅ 実体験</p></div>
+      <div class="c accent"><div class="pin">2</div><h3>動かして直す</h3><p>Playwrightで自動プレイ→不具合を発見→修正。</p><p class="mark">✅ 実体験</p></div>
+      <div class="c"><div class="pin">3</div><h3>権利フリーで自作</h3><p>絵はプログラム描画、音はWeb Audioで合成。</p><p class="mark">✅ 実体験</p></div>
     </div>
-    <div class="secsub">導入前 → 導入後</div>
+    <div class="secsub">手で作る → AIと作る</div>
     <div class="ba">
-      <div class="panel before"><span class="tag">Before</span><ul><li>手作業で時間がかかる（ダミー）</li><li>属人化して回らない</li><li>始めるハードルが高い</li></ul></div>
+      <div class="panel before"><span class="tag">これまで</span><ul><li>言語や数学の知識が要る</li><li>環境構築でつまずく</li><li>バグ取りに何時間も</li></ul></div>
       <div class="mid">→</div>
-      <div class="panel after"><span class="tag">After</span><ul><li>頼むだけで進む（ダミー）</li><li>仕組み化できる</li><li>無料で今日から</li></ul></div>
+      <div class="panel after"><span class="tag">AIと作る</span><ul><li>日本語で頼むだけ</li><li>段取りもAIが提案</li><li>テスト＆修正まで自走</li></ul></div>
     </div>
   </section>
 
-  <!-- 4 比較 -->
+  <!-- 4 5機能・比較 -->
   <section id="s4">
-    <div class="sec-h"><div class="no">4</div><h2>従来・競合との違い</h2></div>
-    <div class="secsub">従来のやり方との違い</div>
-    <table class="cmp"><thead><tr><th>観点</th><th>〇〇</th><th>従来のやり方</th></tr></thead>
-      <tbody><tr><td>むずかしさ</td><td class="yes">かんたん</td><td class="no">むずかしい</td></tr>
-      <tr><td>かかる時間</td><td class="yes">短い</td><td class="no">長い</td></tr>
-      <tr><td>はじめやすさ</td><td class="yes">無料〜</td><td class="no">初期コスト大</td></tr></tbody></table>
-    <div class="secsub">競合マトリクス</div>
-    <table class="cmp"><thead><tr><th>機能</th><th>〇〇</th><th>競合A</th><th>競合B</th><th>競合C</th></tr></thead>
-      <tbody><tr><td>日本語対応</td><td class="yes">◎</td><td>○</td><td class="no">△</td><td>○</td></tr>
-      <tr><td>料金（ダミー）</td><td class="yes">無料〜</td><td>$XX</td><td>$XX</td><td class="no">$XX</td></tr>
-      <tr><td>学習コスト</td><td class="yes">低</td><td>中</td><td class="no">高</td><td>中</td></tr>
-      <tr><td>自動化</td><td class="yes">◎</td><td class="no">×</td><td>○</td><td>○</td></tr></tbody></table>
-    <p class="note">※ 表はすべてダミー。本番は出典付きの数値に差し替え</p>
+    <div class="sec-h"><div class="no">4</div><h2>使う5つの機能と役割</h2></div>
+    <table class="cmp"><thead><tr><th>機能</th><th>ひとことで</th><th>こう頼む</th></tr></thead>
+      <tbody><tr><td>DeepResearch</td><td class="yes">手分けで調べて裏取り</td><td>「お手本の設計を調べて」</td></tr>
+      <tr><td>deepthink</td><td class="yes">深く考えてから動く</td><td>「いきなり書かず設計から」</td></tr>
+      <tr><td>goal</td><td class="yes">ゴールまで自走</td><td>「動くまで自分で進めて」</td></tr>
+      <tr><td>loop</td><td class="yes">繰り返し磨く</td><td>「気になる所を直し続けて」</td></tr>
+      <tr><td>ultracode</td><td class="yes">徹底的に丁寧に</td><td>「妥協せず仕上げて」</td></tr></tbody></table>
+    <div class="secsub">独学（従来）との違い</div>
+    <table class="cmp"><thead><tr><th>観点</th><th>AIと作る</th><th>独学（従来）</th></tr></thead>
+      <tbody><tr><td>前提知識</td><td class="yes">ほぼ不要</td><td class="no">言語・数学が必要</td></tr>
+      <tr><td>バグ取り</td><td class="yes">AIが自動で検出・修正</td><td class="no">自力で長時間</td></tr>
+      <tr><td>最後まで完成</td><td class="yes">しやすい</td><td class="no">挫折しやすい</td></tr></tbody></table>
+    <p class="note">⚠️ 各機能の呼び方・利用可否は Claude Code のバージョン/設定（導入スキル）に依存します。</p>
   </section>
 
-  <!-- 5 料金・機能 -->
+  <!-- 5 中身・始め方 -->
   <section id="s5">
-    <div class="sec-h"><div class="no">5</div><h2>料金とできること</h2></div>
-    <div class="price">
-      <div class="p"><div class="name">無料</div><div class="amt">¥0</div><ul><li>基本機能（ダミー）</li><li>お試しに最適</li></ul></div>
-      <div class="p best"><div class="name">スタンダード</div><div class="amt">¥XX<small>/月</small></div><ul><li>制限解除（ダミー）</li><li>本格利用向け</li><li>サポート</li></ul></div>
-      <div class="p"><div class="name">プロ</div><div class="amt">¥XX<small>/月</small></div><ul><li>全機能（ダミー）</li><li>チーム利用</li></ul></div>
+    <div class="sec-h"><div class="no">5</div><h2>必要なもの・完成ゲームの中身</h2></div>
+    <div class="cards">
+      <div class="c"><div class="pin">1</div><h3>Claude Code</h3><p>AIにコードを書かせる環境（本作は Opus 4.8）。</p></div>
+      <div class="c"><div class="pin">2</div><h3>ブラウザ</h3><p>完成ゲームをその場で確認。</p></div>
+      <div class="c"><div class="pin">3</div><h3>かんたんサーバ</h3><p>1行で起動（python の http.server）。</p></div>
     </div>
-    <div class="secsub">できること一覧</div>
+    <div class="secsub">完成ゲームの中身</div>
     <div class="feat">
-      <div class="f"><div class="ic">①</div><b>機能A</b><span>ダミー</span></div><div class="f"><div class="ic">②</div><b>機能B</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">③</div><b>機能C</b><span>ダミー</span></div><div class="f"><div class="ic">④</div><b>機能D</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">⑤</div><b>機能E</b><span>ダミー</span></div><div class="f"><div class="ic">⑥</div><b>機能F</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">⑦</div><b>機能G</b><span>ダミー</span></div><div class="f"><div class="ic">⑧</div><b>機能H</b><span>ダミー</span></div>
+      <div class="f"><div class="ic">←→</div><b>移動</b><span>なめらか</span></div><div class="f"><div class="ic">↑</div><b>ジャンプ</b><span>押すほど高く</span></div>
+      <div class="f"><div class="ic">▲</div><b>敵を踏む</b><span>踏みつけ</span></div><div class="f"><div class="ic">▣</div><b>ブロック</b><span>叩く・壊す</span></div>
+      <div class="f"><div class="ic">◉</div><b>コイン</b><span>取得＋演出</span></div><div class="f"><div class="ic">⊓</div><b>土管</b><span>入って移動</span></div>
+      <div class="f"><div class="ic">♪</div><b>音</b><span>BGM・効果音</span></div><div class="f"><div class="ic">2</div><b>2ステージ</b><span>地上・地下</span></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 価格はすべてダミー。本番は公式の確定価格に差し替え</p>
+    <p class="note" style="margin-top:10px;">専門知識は不要。やることは「日本語で、作りたいもの＋完成条件を伝える」だけ ✅</p>
   </section>
 
-  <!-- 6 使い方 -->
+  <!-- 6 手順・プロンプト -->
   <section id="s6">
-    <div class="sec-h"><div class="no">6</div><h2>使い方（初心者基準）</h2></div>
+    <div class="sec-h"><div class="no">6</div><h2>作り方の手順（初心者基準）</h2></div>
     <div class="flow">
-      <div class="step"><div class="t">① 登録</div><div class="d">無料で開始</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② 話す</div><div class="d">やりたいことを</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ 受取</div><div class="d">成果物確認</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 仕組み化</div><div class="d">繰り返しを任せる</div></div>
+      <div class="step"><div class="t">① 調べさせる</div><div class="d">DeepResearch</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② 計画させる</div><div class="d">deepthink</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ 作らせる</div><div class="d">goal＋自動テスト</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 磨かせる</div><div class="d">loop / ultracode</div></div>
     </div>
     <div class="secsub">こんな悩み → こう頼むだけ</div>
     <ul class="map">
-      <li><span class="q">「資料を作るのが大変」</span><span class="ar">→</span><span class="a">「〇〇に △△ をお願い」（ダミー）</span></li>
-      <li><span class="q">「毎回の作業が面倒」</span><span class="ar">→</span><span class="a">「□□ を覚えさせて任せる」</span></li>
-      <li><span class="q">「何から始めれば？」</span><span class="ar">→</span><span class="a">まず「××」と話しかける</span></li>
+      <li><span class="q">「何から作ればいい？」</span><span class="ar">→</span><span class="a">「本物がどう設計されてるか調べて」</span></li>
+      <li><span class="q">「いきなり作ると失敗しそう」</span><span class="ar">→</span><span class="a">「deepthinkで設計と順番を先に」</span></li>
+      <li><span class="q">「動くか不安」</span><span class="ar">→</span><span class="a">「実際に動かして確認まで（goal）」</span></li>
     </ul>
-    <div class="secsub">すぐ試せるプロンプト</div>
-    <div class="prompt"><span class="cm"># コピペで試せる例（ダミー）</span><br><span class="c">&gt;</span> 〇〇について、初心者向けに △△ を作って。□□ は×× で。</div>
+    <div class="secsub">いちばん効くプロンプト</div>
+    <div class="prompt"><span class="cm"># 自走＋自動テストをまとめて頼む“最強の一文”</span><br><span class="c">&gt;</span> /goal ［作りたいゲーム］を作ってください。Playwrightで実際に動かして、エラーやバグが起こらない状態をゴールにしてください。</div>
     <div class="secsub">実践ステップ</div>
     <ul class="steps">
-      <li><span class="n">1</span>無料登録して、まず触ってみる（ダミー）</li>
-      <li><span class="n">2</span>小さなタスクを1つ頼んでみる</li>
-      <li><span class="n">3</span>うまくいったやり方を「型」として保存</li>
-      <li><span class="n">4</span>型を増やして作業をまるごと任せる</li>
+      <li><span class="n">1</span>「本物の設計を調べて」（DeepResearch）</li>
+      <li><span class="n">2</span>「いきなり書かず、設計と順番を」（deepthink）</li>
+      <li><span class="n">3</span>「動かして確認まで自分で」（goal＋Playwright）</li>
+      <li><span class="n">4</span>「①操作感 ②見た目 ③音 の順で磨いて」（loop）</li>
     </ul>
+    <p class="note" style="margin-top:6px;">効くプロンプトは全50個を特典GitHubの prompts.json／README に収録 ✅</p>
   </section>
 
-  <!-- 7 事例・活用例 -->
+  <!-- 7 実例・特典 -->
   <section id="s7">
-    <div class="sec-h"><div class="no">7</div><h2>ユースケースと活用例</h2></div>
-    <div class="cards">
-      <div class="c"><div class="pin">💼</div><h3>実務</h3><p>ダミー: こう使って、こう変わった。</p></div>
-      <div class="c"><div class="pin">⚙️</div><h3>業務改善</h3><p>ダミー: 定型業務を任せて時間を作る。</p></div>
-      <div class="c"><div class="pin">📣</div><h3>発信</h3><p>ダミー: 下書き→編集→発信を効率化。</p></div>
+    <div class="sec-h"><div class="no">7</div><h2>実例と特典（遊ぶ・改造）</h2></div>
+    <div class="row2">
+      <div class="mock under"><div class="brick" style="top:16px;left:50px;"></div><div class="brick" style="top:16px;left:120px;"></div><div class="blk" style="top:70px;left:150px;"></div><div class="pipe" style="left:230px;"></div><div class="gmb" style="left:175px;"></div><div class="mario" style="bottom:30px;left:90px;"></div><div class="ground"></div></div>
+      <div><p class="body">短い指示を重ねて、1ステージ目→2ステージ目（地下）→土管移動・コイン演出・残機まで拡張。各回で自動テストがバグを発見→その場で修正しました。✅</p>
+        <p class="note">⚠️ 原作の厳密複製ではなく“仕組み”の再現。個人学習の範囲での利用を想定。</p></div>
     </div>
-    <div class="secsub">活用までの流れ</div>
+    <div class="secsub">作って終わりじゃない（遊ぶ→改造→学ぶ）</div>
     <div class="cycle">
-      <div class="node"><b>① 作る</b><span>成果物（ダミー）</span></div><span class="ar">→</span>
-      <div class="node"><b>② 届ける</b><span>発信・提供</span></div><span class="ar">→</span>
-      <div class="node"><b>③ 展開</b><span>応用・実践へ</span></div><span class="ar">↻</span>
-      <div class="node"><b>④ 再投資</b><span>仕組み強化</span></div>
+      <div class="node"><b>① 作る</b><span>AIに頼んで完成</span></div><span class="ar">→</span>
+      <div class="node"><b>② 遊ぶ</b><span>実際に動かす</span></div><span class="ar">→</span>
+      <div class="node"><b>③ 改造</b><span>数字・色を変える</span></div><span class="ar">↻</span>
+      <div class="node"><b>④ 学ぶ</b><span>仕組みが分かる</span></div>
     </div>
-    <p class="note" style="margin-top:10px;">⚠️ 具体的な数値は出典付きで明示（誇張しない）。出典が取れない数字は書かない</p>
     <div class="secsub">もう一歩進んだ使い方</div>
-    <ul class="checks"><li>複数タスクを「型」にして連結（発展）</li><li>他ツールと組み合わせて自動化を広げる</li><li>チームで共有して仕組みにする</li></ul>
+    <ul class="checks"><li>自動プレイ（Playwright）で「ゴールまで到達できるか」をテスト化</li><li>物理の数値を1か所にまとめて後から微調整</li><li>音は「メロディ／ハーモニー／ベース／打楽器」を重ねて厚みを出す</li></ul>
   </section>
 
-  <!-- 8 FAQ・注意 -->
+  <!-- 8 FAQ・つまずき -->
   <section id="s8">
-    <div class="sec-h"><div class="no">8</div><h2>FAQ・注意点</h2></div>
+    <div class="sec-h"><div class="no">8</div><h2>FAQ・つまずきポイント</h2></div>
     <div class="faq">
-      <div class="qa"><div class="q">初心者でも使えますか？</div><div class="a">はい、専門知識は不要です（ダミー）</div></div>
-      <div class="qa"><div class="q">無料でどこまで？</div><div class="a">基本機能は無料で試せます（本番は確定情報）</div></div>
-      <div class="qa"><div class="q">本当に効果がありますか？</div><div class="a">使い方しだい。断定はできません（誇張・保証禁止）</div></div>
+      <div class="qa"><div class="q">プログラミング未経験でも作れますか？</div><div class="a">はい。日本語で頼むだけで進みます（本作もコードは書いていません）。✅</div></div>
+      <div class="qa"><div class="q">公開・配布しても大丈夫？</div><div class="a">絵も音も自作なら問題ありません。原作の画像・音源は使っていません。✅</div></div>
+      <div class="qa"><div class="q">AIが“動いた”と言うのに動きません</div><div class="a">「自動で動かした証拠を見せて」「実機で確認まで」と頼むと防げます。🔶</div></div>
     </div>
-    <div class="secsub">これからの流れ</div>
+    <div class="secsub">つまずきポイントと対処</div>
+    <div class="box"><h3>よくある“動かない”の正体</h3>
+      <ul><li>⚠️ 音が鳴らない → 最初に一度クリック/キー入力（ブラウザの自動再生制限）</li>
+      <li>⚠️ ファイルを直接開くと動かない → かんたんサーバ経由で開く（python の http.server）</li>
+      <li>🔶 “動いた”が嘘 → 「自動で確認まで」「証拠を見せて」と頼む</li></ul></div>
+    <div class="secsub">はじめてみる流れ</div>
     <div class="timeline">
-      <div class="row"><span class="tbadge">今</span><div><b>まず触る</b><p>無料で試して感覚をつかむ（ダミー）</p></div></div>
-      <div class="row"><span class="tbadge">1週間</span><div><b>型を作る</b><p>うまくいったやり方を保存</p></div></div>
-      <div class="row"><span class="tbadge">1か月</span><div><b>仕組み化</b><p>繰り返しを任せて時間を作る</p></div></div>
+      <div class="row"><span class="tbadge">今すぐ</span><div><b>特典で遊ぶ</b><p>完成ゲームをブラウザで動かす</p></div></div>
+      <div class="row"><span class="tbadge">今日</span><div><b>1か所いじる</b><p>むずかしさ・色の数字を変える</p></div></div>
+      <div class="row"><span class="tbadge">今週</span><div><b>自分で頼む</b><p>「作りたいゲームを作って。動かして確認まで」</p></div></div>
     </div>
-    <div class="secsub">読むときの注意（確度）</div>
-    <div class="box"><h3>⚠️ この資料の読み方</h3>
-      <ul><li>✅公式確認済み ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-      <li>数値・価格・成果はダミー。本番は出典が取れたものだけ断定で記載（誇張・断定保証は禁止）</li>
-      <li>仕様は変わるため、最終確認は公式サイトで</li></ul></div>
   </section>
 
   <footer>
     <div class="frow">
       <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
-      <a class="cta" href="#">チャンネル登録</a>
+      <a class="cta" href="https://github.com/fuuuuuuma/claude-code-game-dev-ja">特典GitHubで遊ぶ・改造する ▸</a>
     </div>
-    <p class="src">出典（ダミー）：公式サイト <a href="#">example.com</a> ／ X <a href="#">x.com/...</a><br>
-      ※ 本資料は非公式まとめ。全文（GitHub公開）・スライドは概要欄から。</p>
+    <p class="src">特典：完成ゲーム＋効くプロンプト50選＋全文READMEは GitHub（github.com/fuuuuuuma/claude-code-game-dev-ja）。<br>
+      ⚠️ 本資料は非公式まとめ。機能の呼び方・利用可否は Claude Code のバージョン/設定に依存します。原作の画像・音源は不使用（すべて自作）。</p>
   </footer>
 </div>
 </body>
